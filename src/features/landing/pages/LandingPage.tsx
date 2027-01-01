@@ -24,13 +24,24 @@ const NAV_MENUS: Record<string, { label: string; desc: string; href: string }[]>
   ],
 };
 
-function CybarLogo({ className = 'h-8 w-8' }: { className?: string }) {
+function CybarLogo({
+  className = 'h-8 w-8',
+  variant = 'dark',
+}: {
+  className?: string;
+  /** 'dark' = black mark for light surfaces, 'light' = white mark for dark surfaces */
+  variant?: 'dark' | 'light';
+}) {
+  if (variant === 'light') {
+    return (
+      <img src="/images/cybar-logo-light.png" alt="Cybar AI" className={`${className} object-contain`} />
+    );
+  }
   return (
-    <img
-      src="/images/cybar-logo.png"
-      alt="Cybar AI"
-      className={`${className} object-contain mix-blend-multiply`}
-    />
+    <picture className="contents">
+      <source media="(prefers-color-scheme: dark)" srcSet="/images/cybar-logo-light.png" />
+      <img src="/images/cybar-logo.png" alt="Cybar AI" className={`${className} object-contain`} />
+    </picture>
   );
 }
 
