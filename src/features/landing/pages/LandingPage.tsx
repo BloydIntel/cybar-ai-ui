@@ -32,12 +32,16 @@ function CybarLogo({
   /** 'dark' = black mark for light surfaces, 'light' = white mark for dark surfaces */
   variant?: 'dark' | 'light';
 }) {
+  if (variant === 'light') {
+    return (
+      <img src="/images/cybar-logo-light.png" alt="Cybar AI" className={`${className} object-contain`} />
+    );
+  }
   return (
-    <img
-      src={variant === 'light' ? '/images/cybar-logo-light.png' : '/images/cybar-logo.png'}
-      alt="Cybar AI"
-      className={`${className} object-contain`}
-    />
+    <picture className="contents">
+      <source media="(prefers-color-scheme: dark)" srcSet="/images/cybar-logo-light.png" />
+      <img src="/images/cybar-logo.png" alt="Cybar AI" className={`${className} object-contain`} />
+    </picture>
   );
 }
 
